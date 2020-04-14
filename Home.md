@@ -5,6 +5,7 @@
 * [Installation](#Installation)
 * [Download](#Download)
 * [Processing your data](#Processing-your-data)
+   * [Reading your data](#Reading-your-data)
 
 ##  Introduction
 MANTiS is **M**ultivariate **AN**alysis **T**ool for **S**pectromicroscopy developed in Python. It uses Principal Component Analysis (PCA) and cluster analysis to classify pixels according to spectral similarity, as well as singular value decomposition for calculating image thicknesses based on known spectra; latest addition includes Non-Negative Matrix Approximation or NNMA-based analysis. The program is based on the earlier programs [stack_analyze](http://dx.doi.org/10.1046/j.1365-2818.2000.00640.x) and [pca_gui](http://dx.doi.org/10.1016/j.ultramic.2004.01.008)  in the [IDL](http://www.exelisvis.com/ProductsServices/IDL.aspx)  programming language by Mirna Lerotic and Chris Jacobsen of the Stony Brook University x-ray microscopy group (the Stony Brook group moved to [Northwestern University](http://xrm.phys.northwestern.edu)  in 2010). Initial development of MANTiS was supported by Argonne National Laboratory under LDRD project 2010-193-R1 9113, with further enhancements supported under LDRD 2013-168-N0.
@@ -44,46 +45,47 @@ Alternatively, Mantis executables can be downloaded at http://spectromicroscopy.
 
 ## Processing your data
 To carry out your analysis via PCA and clustering (see the above figure), you need to go through the following steps:
-  * Loading your data
-  * Preprocessing: alignment, normalization to optical density, removal of artifact images
-  * PCA (principal component analysis): orthogonalization of spectra (generation of eigenspectra), and selection of //S// principal components (removal of noisy eigenspectra)
-  * Cluster analysis: grouping of spectroscopically similar pixels together to find a representative set //S// of spectra (//i.e.//, to discover //u//,,//N// x //S//,,)
-  * Spectral Maps: calculation of thickness or weighting maps //t//,,//S// x //P//,, from //t//,,//S// x //P//,,=(//u//,,//N// x //S//,,)^^-1^^.//D//,,//N// x //P//,,.  This step is also known as target mapping: you obtain maps of the distribution of a set of target spectra.
+  1. Loading your data
+  2. Preprocessing: alignment, normalization to optical density, removal of artifact images
+  3. PCA (principal component analysis): orthogonalization of spectra (generation of eigenspectra), and selection of _S_ principal components (removal of noisy eigenspectra)
+  4. Cluster analysis: grouping of spectroscopically similar pixels together to find a representative set _S_ of spectra (_i.e._, to discover _u_<sub>_N_ x _S_</sub>)
+  5. Spectral Maps: calculation of thickness or weighting maps _t_<sub>_S_ x _P_</sub> from _t_<sub>_S_ x _P_</sub>=(_u_<sub>_N_ x _S_</sub>)<sup>-1</sup>._D_<sub>_N_ x _P_</sub>.  This step is also known as target mapping: you obtain maps of the distribution of a set of target spectra.
 These steps are described in turn below.
-* NNMA Analysis: Non-negative matrix analysis for effective feature extraction 
-* Peak IDs: once you have a set of spectra //u//,,//N// x //S//,, you can either load or build a list of names and energies of functional group peaks you expect to find in the spectra (e.g., C=C aromatic bonds at 285.0 eV).
-* Peak Fitting: here you can fit a particular spectrum //u//,,//N// x //s//,, for a particular component //s// to a set of near-edge absorption resonances and an absorption edge step.
-* Tomography: compressed sensing reconstruction algorithm for 4D datasets  
-* Image Maps: creating image maps by comparing images at different energies
+6. NNMA Analysis: Non-negative matrix analysis for effective feature extraction 
+7. Peak IDs: once you have a set of spectra _u_<sub>_N_ x _S_</sub>,, you can either load or build a list of names and energies of functional group peaks you expect to find in the spectra (e.g., C=C aromatic bonds at 285.0 eV).
+8. Peak Fitting: here you can fit a particular spectrum _u_<sub>_N_ x _s_</sub>,, for a particular component _s_ to a set of near-edge absorption resonances and an absorption edge step.
+9. Tomography: compressed sensing reconstruction algorithm for 4D datasets  
+10. Image Maps: creating image maps by comparing images at different energies
 
 ###  Reading your data
-The first step in using Mantis is to read in a set of images over known photon energies (a //stack//).
+The first step in using Mantis is to read in a set of images over known photon energies (a _stack_).
 
-[[images/Mantis_ss00.png|Load Data Tab]]
+[[/images/Mantis_ss00.png|Load Data Tab]]
 
 **Figure 1** Load Data Tab. Loaded images can be viewed using the scroll-bar and arrows on Windows and Linux; on Mac the arrows are no longer available but the same functionality can be imitated by clicking on the scroll-bar and using arrow keys on the keyboard. 
 
 ----
 
 
-To read in a pre-organized stack of files, use the {{images/mantis_openfile.png}} **read stack** icon. At present, Mantis is able to read stacks in the following formats:
-  * `.hdf5` or `.h5` [[http://www.hdfgroup.org/HDF5/| HDF5]] files organized in the [[http://www.aps.anl.gov/DataExchange/| DataExchange]] schema developed at Argonne National Laboratory.
+To read in a pre-organized stack of files, use the [[images/mantis_openfile.png]] **read stack** icon. At present, Mantis is able to read stacks in the following formats:
+  * `.hdf5` or `.h5` [HDF5](http://www.hdfgroup.org/HDF5/) files organized in the [DataExchange](http://www.aps.anl.gov/DataExchange/) schema developed at Argonne National Laboratory.
   * `.hdr` self-describing files (SDF) initially developed for the ALS Scanning Transmission X-Ray Microscope (STXM) at beamline 5.3.2. (used by ALS and SLS).
-  * `.stk` [[http://en.wikipedia.org/wiki/External_Data_Representation| XDR]] files as created by the  [[http://dx.doi.org/10.1046/j.1365-2818.2000.00640.x | `stack_analyze`]] IDL program developed by the x-ray microscopy group at Stony Brook University.
- * `.xrm` OLE Compound single energy files. The file format was developed by [[http://www.xradia.com/| Xradia]]. 
- * `.txrm` OLE Compound files. The file format was developed by [[http://www.xradia.com/ |Xradia]].
- * `.tif` Multi-Page TIFF files. A list of corresponding energies (in eV) has to be stored in a .txt file with the same file name as the data (e.g., mydata.tiff and mydata.txt). Multi-Page .tiff file can be created from individual .tiff images using [[http://imagej.net/Welcome| ImageJ]].
+  * `.stk` [XDR](http://en.wikipedia.org/wiki/External_Data_Representation) files as created by the  [`stack_analyze`)[http://dx.doi.org/10.1046/j.1365-2818.2000.00640.x) IDL program developed by the x-ray microscopy group at Stony Brook University.
+ * `.xrm` OLE Compound single energy files. The file format was developed by [Xradia](http://www.xradia.com/). 
+ * `.txrm` OLE Compound files. The file format was developed by [Xradia](http://www.xradia.com/).
+ * `.tif` Multi-Page TIFF files. A list of corresponding energies (in eV) has to be stored in a .txt file with the same file name as the data (e.g., mydata.tiff and mydata.txt). Multi-Page .tiff file can be created from individual .tiff images using [ImageJ](http://imagej.net/Welcome).
 More formats can be accommodated by request.
 
-To build a stack from a set of individual images, use the {{images/mantis_opendirectory.png}} *open directory* icon.  This will allow you to read in a sequence of files. Supported single energy file formats are
-  * `.sm` [[http://www.unidata.ucar.edu/software/netcdf/| NetCDF]] files written by the soft x-ray scanning transmission x-ray microscope developed by Stony Brook University and formerly operated at beamline X1A at NSLS at Brookhaven; and
-  * .xrm OLE Compound single energy files, in a format developed by [[http://www.xradia.com/| Xradia]].
+To build a stack from a set of individual images, use the [[/images/mantis_opendirectory.png]] *open directory* icon.  This will allow you to read in a sequence of files. Supported single energy file formats are
+  * `.sm` [NetCDF](http://www.unidata.ucar.edu/software/netcdf/) files written by the soft x-ray scanning transmission x-ray microscope developed by Stony Brook University and formerly operated at beamline X1A at NSLS at Brookhaven; and
+  * .xrm OLE Compound single energy files, in a format developed by [Xradia)http://www.xradia.com/).
 
 Again, more image file types can be accommodated by request.  This is illustrated in Fig. 2.
 
-{{images/Mantis_ss02.png}}
+[[images/Mantis_ss02.png]]
 
-**Figure 2** The **open directory** widget is used to build an image stack from a list of files (in this case, a set of  `.sm` [[http://www.unidata.ucar.edu/software/netcdf/| NetCDF]] files written by the soft x-ray scanning transmission x-ray microscope developed by Stony Brook University and formerly operated at beamline X1A at NSLS at Brookhaven). You pick a starting and ending file, and then these files (plus all in between) are used to create a list of files that belong to a stack.
+**Figure 2** The **open directory** widget is used to build an image stack from a list of files (in this case, a set of  `.sm` [NetCDF](http://www.unidata.ucar.edu/software/netcdf/) files written by the soft x-ray scanning transmission x-ray microscope developed by Stony Brook University and formerly operated at beamline X1A at NSLS at Brookhaven). You pick a starting and ending file, and then these files (plus all in between) are used to create a list of files that belong to a stack.
+
 ----
 
 ==== Preprocessing of your data: the Image Stack tab
