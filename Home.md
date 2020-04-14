@@ -1,43 +1,44 @@
-== Mantis User Guide
+# Mantis User Guide
 
-=== Table of Contents
-[[_TOC_]]
+## Table of Contents
+* [Introduction](#Introduction)
+* [Installation](#Installation)
+* [Download](#Download)
 
-=== Introduction
-MANTiS is **M**ultivariate **AN**alysis **T**ool for **S**pectromicroscopy developed in Python. It uses Principal Component Analysis (PCA) and cluster analysis to classify pixels according to spectral similarity, as well as singular value decomposition for calculating image thicknesses based on known spectra; latest addition includes Non-Negative Matrix Approximation or NNMA-based analysis. The program is based on the earlier programs [[http://dx.doi.org/10.1046/j.1365-2818.2000.00640.x|stack_analyze]] and [[http://dx.doi.org/10.1016/j.ultramic.2004.01.008|pca_gui]]  in the [[http://www.exelisvis.com/ProductsServices/IDL.aspx|IDL]]  programming language by Mirna Lerotic and Chris Jacobsen of the Stony Brook University x-ray microscopy group (the Stony Brook group moved to [[http://xrm.phys.northwestern.edu/|Northwestern University]]  in 2010). Initial development of MANTiS was supported by Argonne National Laboratory under LDRD project 2010-193-R1 9113, with further enhancements supported under LDRD 2013-168-N0.
+##  Introduction
+MANTiS is **M**ultivariate **AN**alysis **T**ool for **S**pectromicroscopy developed in Python. It uses Principal Component Analysis (PCA) and cluster analysis to classify pixels according to spectral similarity, as well as singular value decomposition for calculating image thicknesses based on known spectra; latest addition includes Non-Negative Matrix Approximation or NNMA-based analysis. The program is based on the earlier programs [stack_analyze](http://dx.doi.org/10.1046/j.1365-2818.2000.00640.x) and [pca_gui](http://dx.doi.org/10.1016/j.ultramic.2004.01.008)  in the [IDL](http://www.exelisvis.com/ProductsServices/IDL.aspx)  programming language by Mirna Lerotic and Chris Jacobsen of the Stony Brook University x-ray microscopy group (the Stony Brook group moved to [Northwestern University](http://xrm.phys.northwestern.edu)  in 2010). Initial development of MANTiS was supported by Argonne National Laboratory under LDRD project 2010-193-R1 9113, with further enhancements supported under LDRD 2013-168-N0.
 
-The [[http://dx.doi.org/10.1016/j.ultramic.2004.01.008|paper]]  of Lerotic //et al.//, //Ultramicroscopy// **100**, 35-57 (2004), provides the mathematical description. In experiments one measures a set of images over //N// energies and //P// pixels, leading to a data matrix //D//,,//N// x //P//,,.  One would like to describe this as a product of a set of spectra //u//,,//N// x //S//,, and a set of thickness or weighting maps //t//,,//S// x //P//,,; in this case //S// indexes a set of spectroscopically distinct components that one would like to discover.  If one already knows a set of spectra for all chemical components in the sample, the matrix //u//,,//N// x //S//,, is already determined and one can simply find the thickness maps with //t//,,//S// x //P//,,=(//u//,,//N// x //S//,,)^^-1^^.//D//,,//N// x //P//,,. When one does not know all of the spectra  //u//,,//N// x //S//,, in advance, MANTiS provides a way to discover these spectra from correlations in the data.
+The [paper](http://dx.doi.org/10.1016/j.ultramic.2004.01.008)  of Lerotic _et al._, _Ultramicroscopy_ **100**, 35-57 (2004), provides the mathematical description. In experiments one measures a set of images over _N_ energies and _P_ pixels, leading to a data matrix _D_<sub>_N_ x _P_</sub>.  One would like to describe this as a product of a set of spectra _u_<sub>_N_ x _S_</sub> and a set of thickness or weighting maps _t_<sub>_S_ x _P_</sub>; in this case _S_ indexes a set of spectroscopically distinct components that one would like to discover.  If one already knows a set of spectra for all chemical components in the sample, the matrix _u_<sub>_N_ x _S_</sub> is already determined and one can simply find the thickness maps with _t_<sub>_S_ x _P_</sub>=(_u_<sub>_N_ x _S_</sub>)<sup>-1</sup>._D_<sub>_N_ x _P_</sub>. When one does not know all of the spectra  _u_<sub>_N_ x _S_</sub> in advance, MANTiS provides a way to discover these spectra from correlations in the data.
 
 MANTiS presents the user with a sequence of panels to guide the analysis workflow.  This sequence is illustrated in the following schematic:
 
-
-{{images/workflow_schematic.png|Workflow Schematic}}
+[[/images/workflow_schematic.png|WorkflowSchematic]]
 
 **Figure 0** Workflow Schematic
+
 ----
-
-
-=== Installation
-Mantis python source code can be downloaded from [[http://spectromicroscopy.com/]]. Alternatively, a local copy of the spectromicroscopy [[http://mercurial.selenic.com/ | Mercurial]] repository can be made with this command:
-{{{
-hg clone https://bitbucket.org/mlerotic/spectromicroscopy
-}}}
+## Installation
+Mantis python source code can be downloaded from http://spectromicroscopy.com/. Alternatively, a local copy of the spectromicroscopy Git repository can be made with this command:
+```
+git clone https://github.com/mlerotic/spectromicroscopy.git
+```
 
 The program requires Python 3 and following dependencies 
-  * [[http://www.riverbankcomputing.com/software/pyqt/| PyQt5]] 
-  * [[http://numpy.scipy.org/| Numpy]]
-  * [[http://numpy.scipy.org/| Scipy]]
-  * [[http://matplotlib.sourceforge.net/| Matplotlib]]
-  * [[http://code.google.com/p/h5py/| h5py]]
-  * [[http://www.pythonware.com/products/pil/| Python Imaging Library (PIL)]]
-  * (Optional) [[http://code.google.com/p/netcdf4-python/| netcdf4-python]]
+  * [PyQt5](http://www.riverbankcomputing.com/software/pyqt/)
+  * [Numpy](http://numpy.scipy.org/)
+  * [Scipy](http://numpy.scipy.org/)
+  * [Matplotlib](http://matplotlib.sourceforge.net/)
+  * [h5py](http://code.google.com/p/h5py/)
+  * [Python Imaging Library (PIL)](http://www.pythonware.com/products/pil/)
+  * (lxml)[https://lxml.de/]
+  * (Optional) [netcdf4-python](http://code.google.com/p/netcdf4-python/)
 
 Python 2.7 with PyQt4 version of Mantis is still available (mantis_py2.7_PyQt4_v2.3.05.py) but it will not be updated with new features.
 
-We recommend using pip [[https://packaging.python.org/tutorials/installing-packages/|Python Packaging]] to install required libraries. Alternatively, [[http://docs.continuum.io/anaconda/ | Anaconda Python]]  includes all the required libraries in compatible versions. Enthought Python Distribution [[http://www.enthought.com/products/epd.php | EPD]] is another option.
+We recommend using pip [Python Packaging](https://packaging.python.org/tutorials/installing-packages/) to install required libraries. Alternatively, [Anaconda Python](http://docs.continuum.io/anaconda/)  includes all the required libraries in compatible versions. Enthought Python Distribution [EPD](http://www.enthought.com/products/epd.php) is another option.
 
-=== Download
-Alternatively, Mantis executables can be downloaded at [[http://spectromicroscopy.com/]]. Executables can be used without Python installation and are available for many operating systems. 
+## Download
+Alternatively, Mantis executables can be downloaded at http://spectromicroscopy.com/. Executables can be used without Python installation and are available for many operating systems. 
 
 
 === Processing your data
