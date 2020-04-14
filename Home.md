@@ -4,6 +4,7 @@
 * [Introduction](#Introduction)
 * [Installation](#Installation)
 * [Download](#Download)
+* [Processing your data](#Processing-your-data)
 
 ##  Introduction
 MANTiS is **M**ultivariate **AN**alysis **T**ool for **S**pectromicroscopy developed in Python. It uses Principal Component Analysis (PCA) and cluster analysis to classify pixels according to spectral similarity, as well as singular value decomposition for calculating image thicknesses based on known spectra; latest addition includes Non-Negative Matrix Approximation or NNMA-based analysis. The program is based on the earlier programs [stack_analyze](http://dx.doi.org/10.1046/j.1365-2818.2000.00640.x) and [pca_gui](http://dx.doi.org/10.1016/j.ultramic.2004.01.008)  in the [IDL](http://www.exelisvis.com/ProductsServices/IDL.aspx)  programming language by Mirna Lerotic and Chris Jacobsen of the Stony Brook University x-ray microscopy group (the Stony Brook group moved to [Northwestern University](http://xrm.phys.northwestern.edu)  in 2010). Initial development of MANTiS was supported by Argonne National Laboratory under LDRD project 2010-193-R1 9113, with further enhancements supported under LDRD 2013-168-N0.
@@ -30,7 +31,7 @@ The program requires Python 3 and following dependencies
   * [Matplotlib](http://matplotlib.sourceforge.net/)
   * [h5py](http://code.google.com/p/h5py/)
   * [Python Imaging Library (PIL)](http://www.pythonware.com/products/pil/)
-  * (lxml)[https://lxml.de/]
+  * [lxml](https://lxml.de/)
   * (Optional) [netcdf4-python](http://code.google.com/p/netcdf4-python/)
 
 Python 2.7 with PyQt4 version of Mantis is still available (mantis_py2.7_PyQt4_v2.3.05.py) but it will not be updated with new features.
@@ -41,23 +42,27 @@ We recommend using pip [Python Packaging](https://packaging.python.org/tutorials
 Alternatively, Mantis executables can be downloaded at http://spectromicroscopy.com/. Executables can be used without Python installation and are available for many operating systems. 
 
 
-=== Processing your data
+## Processing your data
 To carry out your analysis via PCA and clustering (see the above figure), you need to go through the following steps:
-  # Loading your data
-  # Preprocessing: alignment, normalization to optical density, removal of artifact images
-  # PCA (principal component analysis): orthogonalization of spectra (generation of eigenspectra), and selection of //S// principal components (removal of noisy eigenspectra)
-  # Cluster analysis: grouping of spectroscopically similar pixels together to find a representative set //S// of spectra (//i.e.//, to discover //u//,,//N// x //S//,,)
-  # Spectral Maps: calculation of thickness or weighting maps //t//,,//S// x //P//,, from //t//,,//S// x //P//,,=(//u//,,//N// x //S//,,)^^-1^^.//D//,,//N// x //P//,,.  This step is also known as target mapping: you obtain maps of the distribution of a set of target spectra.
+  * Loading your data
+  * Preprocessing: alignment, normalization to optical density, removal of artifact images
+  * PCA (principal component analysis): orthogonalization of spectra (generation of eigenspectra), and selection of //S// principal components (removal of noisy eigenspectra)
+  * Cluster analysis: grouping of spectroscopically similar pixels together to find a representative set //S// of spectra (//i.e.//, to discover //u//,,//N// x //S//,,)
+  * Spectral Maps: calculation of thickness or weighting maps //t//,,//S// x //P//,, from //t//,,//S// x //P//,,=(//u//,,//N// x //S//,,)^^-1^^.//D//,,//N// x //P//,,.  This step is also known as target mapping: you obtain maps of the distribution of a set of target spectra.
 These steps are described in turn below.
-# Peak IDs: once you have a set of spectra //u//,,//N// x //S//,, you can either load or build a list of names and energies of functional group peaks you expect to find in the spectra (e.g., C=C aromatic bonds at 285.0 eV).
-# Peak Fitting: here you can fit a particular spectrum //u//,,//N// x //s//,, for a particular component //s// to a set of near-edge absorption resonances and an absorption edge step.
+* NNMA Analysis: Non-negative matrix analysis for effective feature extraction 
+* Peak IDs: once you have a set of spectra //u//,,//N// x //S//,, you can either load or build a list of names and energies of functional group peaks you expect to find in the spectra (e.g., C=C aromatic bonds at 285.0 eV).
+* Peak Fitting: here you can fit a particular spectrum //u//,,//N// x //s//,, for a particular component //s// to a set of near-edge absorption resonances and an absorption edge step.
+* Tomography: compressed sensing reconstruction algorithm for 4D datasets  
+* Image Maps: creating image maps by comparing images at different energies
 
-==== Reading your data
+###  Reading your data
 The first step in using Mantis is to read in a set of images over known photon energies (a //stack//).
 
-{{images/Mantis_ss00.png|Load Data Tab}}
+[[images/Mantis_ss00.png|Load Data Tab]]
 
 **Figure 1** Load Data Tab. Loaded images can be viewed using the scroll-bar and arrows on Windows and Linux; on Mac the arrows are no longer available but the same functionality can be imitated by clicking on the scroll-bar and using arrow keys on the keyboard. 
+
 ----
 
 
