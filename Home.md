@@ -6,6 +6,8 @@
 * [Download](#Download)
 * [Processing your data](#Processing-your-data)
    * [Reading your data](#Reading-your-data)
+   * [Preprocessing of your data - the Image Stack tab](#Preprocessing-of-your-data---the-Image-Stack-tab)
+   * [Image Alignment](#Image-Alignment)
 
 ##  Introduction
 MANTiS is **M**ultivariate **AN**alysis **T**ool for **S**pectromicroscopy developed in Python. It uses Principal Component Analysis (PCA) and cluster analysis to classify pixels according to spectral similarity, as well as singular value decomposition for calculating image thicknesses based on known spectra; latest addition includes Non-Negative Matrix Approximation or NNMA-based analysis. The program is based on the earlier programs [stack_analyze](http://dx.doi.org/10.1046/j.1365-2818.2000.00640.x) and [pca_gui](http://dx.doi.org/10.1016/j.ultramic.2004.01.008)  in the [IDL](http://www.exelisvis.com/ProductsServices/IDL.aspx)  programming language by Mirna Lerotic and Chris Jacobsen of the Stony Brook University x-ray microscopy group (the Stony Brook group moved to [Northwestern University](http://xrm.phys.northwestern.edu)  in 2010). Initial development of MANTiS was supported by Argonne National Laboratory under LDRD project 2010-193-R1 9113, with further enhancements supported under LDRD 2013-168-N0.
@@ -88,17 +90,18 @@ Again, more image file types can be accommodated by request.  This is illustrate
 
 ----
 
-==== Preprocessing of your data: the Image Stack tab
+### Preprocessing of your data - the Image Stack tab
 Once you have read in a sequence of files, you have an assembled stack for examination and preprocessing. A suggested workflow is as follows:
   * Align your image sequence.
   * Normalize your images to obtain the optical density (in the case of transmission imaging).
 
-{{images/Mantis_ss01.png}}
+[[images/Mantis_ss01.png]]
 
 **Figure 3** Preprocess Tab 
+
 ----
 
-==== Image Alignment
+### Image Alignment
 Acquiring images at successive energies often requires that a focusing stage be adjusted, and these stages often have a runout error which causes the center position of the image to shift.  One must therefore align the stack to eliminate image-to-image wobble; this is done using the **Align images** button which brings up the window shown in Fig. 4.
 
 The **Registration** or automatic alignment routine attempts to align images by Fourier cross-correlation.  The first step is to drag the slider to the right of the left-hand image to select a photon energy with an image that is sharp and with good contrast; you then click on **Set as Reference Image**.  You then click on the **Register Images** button to start the automatic alignment procedure; if you have checked the **Show Cross-correlation** box you'll see how the calculation proceeds (at a cost in speed due to the need to display a large number of images).  The program goes through and calculates the **Image shifts** in pixels between successive images and the reference image.  At the end of this process, you should click on **Crop Aligned Images** to trim the edges that are present in only a subset of the image sequence.
@@ -111,12 +114,13 @@ Sometimes the automatic alignment routine just cannot seem to get a stack to ali
 
 **Accept changes** will apply the registration shifts to the stack and return to the main frame.
 
-{{images/Mantis_ss05.png}}
+[[images/Mantis_ss05.png]]
 
 **Figure 4** The image alignment window.
+
 ----
 
-==== Image Normalization 
+### Image Normalization 
 Once your images are aligned, you can now thing about normalization of the images in the **Image Stack** window. Often in experiments the transmitted flux //I// is recorded, but this decays exponentially with sample thickness //t// as //I//=//I//,,0,,exp(-<i>ut</i>), where //u// is the absorption coefficient (the same //u// as obtained from a specific photon energy //n// and chemical component //s// from //u//,,//N// x //S//,,).  For spectromicroscopy analysis, it is preferable to work instead with the optical density //D//=-log(//I/////I//,,0,,)=//ut// which is linear with specimen thickness.  To calculate the optical density matrix //D//,,//N// x //P//,,, you need to obtain the incident flux spectrum //I//,,0,,(//N//).  This can be obtained from a blank area in the image stack, or from a separate measurement; both can be determined from within the **Preprocess Data** tab in Mantis as shown in Fig. 2.
 
 
