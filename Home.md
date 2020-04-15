@@ -9,6 +9,9 @@
    * [Preprocessing of your data - the Image Stack tab](#Preprocessing-of-your-data---the-Image-Stack-tab)
    * [Image Alignment](#Image-Alignment)
    * [Image Normalization](#Image-Normalization)
+   * [Preprocess tab](#Preprocess-tab)
+   * [Display settings](#Display-settings)
+* [PCA tab](#PCA-tab)
 
 ##  Introduction
 MANTiS is **M**ultivariate **AN**alysis **T**ool for **S**pectromicroscopy developed in Python. It uses Principal Component Analysis (PCA) and cluster analysis to classify pixels according to spectral similarity, as well as singular value decomposition for calculating image thicknesses based on known spectra; latest addition includes Non-Negative Matrix Approximation or NNMA-based analysis. The program is based on the earlier programs [stack_analyze](http://dx.doi.org/10.1046/j.1365-2818.2000.00640.x) and [pca_gui](http://dx.doi.org/10.1016/j.ultramic.2004.01.008)  in the [IDL](http://www.exelisvis.com/ProductsServices/IDL.aspx)  programming language by Mirna Lerotic and Chris Jacobsen of the Stony Brook University x-ray microscopy group (the Stony Brook group moved to [Northwestern University](http://xrm.phys.northwestern.edu)  in 2010). Initial development of MANTiS was supported by Argonne National Laboratory under LDRD project 2010-193-R1 9113, with further enhancements supported under LDRD 2013-168-N0.
@@ -69,7 +72,6 @@ The first step in using Mantis is to read in a set of images over known photon e
 
 ----
 
-
 To read in a pre-organized stack of files, use the [[images/mantis_openfile.png]] **read stack** icon. At present, Mantis is able to read stacks in the following formats:
   * `.hdf5` or `.h5` [HDF5](http://www.hdfgroup.org/HDF5/) files organized in the [DataExchange](http://www.aps.anl.gov/DataExchange/) schema developed at Argonne National Laboratory.
   * `.hdr` self-describing files (SDF) initially developed for the ALS Scanning Transmission X-Ray Microscope (STXM) at beamline 5.3.2. (used by ALS and SLS).
@@ -129,14 +131,15 @@ Once your images are aligned, you can now thing about normalization of the image
 The **Preprocess Data** tab displays the page shown in Fig. 2. After the image stack has been loaded, an image and a spectrum will be displayed. One can view images acquired at different photon energies using either the slidebar to the right of the image, or by clicking on the spectrum at the desired energy. One can also change the pixel from which the spectrum is displayed by clicking at points on the image.  If the data is normalized, you can chose to display either the transmitted flux _I_ or the optical density _D_.
 
 
-==== Preprocess tab
+### Preprocess tab
 There are two methods for determining the incident flux spectrum _I_<sub>0</sub>(_N_):
  * **I0 from file** reads in an _I_<sub>0</sub>(_N_) spectrum file, in case you have it in a separate measurement. The spectrum should be saved in a simple ASCII format of (eV, flux in kHz) stored line-by-line, such as a `.csv` file (comment lines that start with text or non-numeric symbols will be ignored). You should make sure that this file was recorded under similar conditions, like the same slit settings, ring current, and so on.
  * **I0 from histogram**  is used to determine the _I_<sub>0</sub> spectrum from the histogram of image intensities.  This is described in the caption of Fig. 5.
 
-{{images/Mantis_ss03.png}}
+[[images/Mantis_ss03.png]]
 
 **Figure 5** Clicking on **I0 from histogram** produces this window, which displays a histogram of image intensities (top).  One can then obtain a _I_<sub>0</sub>(_N_) spectrum by picking the pixels with the greatest average signal level, such as the pixels corresponding to a whole in the image.  By clicking and dragging over an energy range, one obtains a red box indicating the flux range used for the _I_<sub>0</sub>(_N_) spectrum in the histogram at top, and these pixels are highlighted in red in the image below. 
+
 ----
 
 **Show I0** displays the _I_<sub>0</sub>(_N_) normalization spectrum.
@@ -146,19 +149,20 @@ There are two methods for determining the incident flux spectrum _I_<sub>0</sub>
 **Save** button displays a frame where different things can be saved as .png, .pdf, or .svg files.   The .pdf and .svg files use vector graphics and font-based text, so you can use a program like Adobe Illustrator or Inkscape to tweak the graphics output files.
 
 
-{{images/Mantis_ss04.png}}
+[[images/Mantis_ss04.png]]
 
 **Figure 6** The **Limit energy range** window of Mantis.  By dragging the mouse across an energy region, one can define a limited range used for subsequent spectromicroscopy analysis.
+
 ----
 
 
-==== Display settings
+### Display settings
 **Despike** When using a gas-filled proportional counter, sometimes you can get single pixels with very large values (one or a few bright white dots) due to electrical discharges, cosmic rays hitting the detector, and so on. This option looks for such pixels and sets them to the average of their neighboring pixels for all images in the stack.
 
 You can choose to display either the transmitted flux or the optical density _OD_ = −log (_I_/_I_<sub>0</sub>).
 You can adjust the contrast of the image by playing with Minimum, Maximum, and Gamma. The image is displayed as
 
-{{images/optical_density.png}}
+[[images/optical_density.png]]
 
 The program starts out displaying the full range of the data at a contrast of gamma=1. 
 
@@ -177,22 +181,23 @@ Spatial regions of interest (ROIs) are sets of pixels from which one averages th
 
 **Save ROI Spectrum** will save the ROI spectrum as a .xas file, which is a plain text file of ev, signal per line (e.g., Microsoft Excel can read it as a .csv or comma space value file).
 
-{{images/Mantis_ss10.png}}
+[[images/Mantis_ss10.png]]
 
 **Figure 7** Selecting a Region of Interest.
+
 ----
 
 
 **Spectral ROI** lets you can average a number of images in the pre-edge spectral region for a single _I_<sub>0</sub> image, and a number of images in a post-edge spectral region for a single _I_ image (you can also use just one file for each spectral region). This lets you get a very high signal-to-noise ratio for making a map or image of the optical density of a selected element (for example by using several images below and then above in energy the Carbon absorption edge). The panel is shown on Fig. 8.
 
-
-{{images/Mantis_ss11.png}}
+[[images/Mantis_ss11.png]]
 
 **Figure 8** Spectral ROI is used to calculate an element map.   Pre-absorption-edge and post-edge regions are selected by directing a user to by dragging the mouse across an energy regions.
+
 ----
 
 
-=== PCA tab
+## PCA tab
 
 Principal Component Analysis (PCA) tab is used to calculate eigenspectra and eigenimages from the image stack. The eigenspectra are an orthogonal set of spectra that, in linear combination, can describe any observed spectrum in the dataset.  The eigenvalue associated with each eigenspectrum gives a typical weighting of that eigenspectrum in the entire data set, so that the later eigenspectra (with small eigenvalues) represent less and less common variations in the data.  For this reason it is often possible to have an excellent approximation of all observed spectra using a linear combination of only a limited set of eigenspectra (the principal components); finding this limited set is what PCA is all about.
 
