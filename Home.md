@@ -8,6 +8,7 @@
    * [Reading your data](#Reading-your-data)
    * [Preprocessing of your data - the Image Stack tab](#Preprocessing-of-your-data---the-Image-Stack-tab)
    * [Image Alignment](#Image-Alignment)
+   * [Image Normalization](#Image-Normalization)
 
 ##  Introduction
 MANTiS is **M**ultivariate **AN**alysis **T**ool for **S**pectromicroscopy developed in Python. It uses Principal Component Analysis (PCA) and cluster analysis to classify pixels according to spectral similarity, as well as singular value decomposition for calculating image thicknesses based on known spectra; latest addition includes Non-Negative Matrix Approximation or NNMA-based analysis. The program is based on the earlier programs [stack_analyze](http://dx.doi.org/10.1046/j.1365-2818.2000.00640.x) and [pca_gui](http://dx.doi.org/10.1016/j.ultramic.2004.01.008)  in the [IDL](http://www.exelisvis.com/ProductsServices/IDL.aspx)  programming language by Mirna Lerotic and Chris Jacobsen of the Stony Brook University x-ray microscopy group (the Stony Brook group moved to [Northwestern University](http://xrm.phys.northwestern.edu)  in 2010). Initial development of MANTiS was supported by Argonne National Laboratory under LDRD project 2010-193-R1 9113, with further enhancements supported under LDRD 2013-168-N0.
@@ -54,8 +55,8 @@ To carry out your analysis via PCA and clustering (see the above figure), you ne
   5. Spectral Maps: calculation of thickness or weighting maps _t_<sub>_S_ x _P_</sub> from _t_<sub>_S_ x _P_</sub>=(_u_<sub>_N_ x _S_</sub>)<sup>-1</sup>._D_<sub>_N_ x _P_</sub>.  This step is also known as target mapping: you obtain maps of the distribution of a set of target spectra.
 These steps are described in turn below.
 6. NNMA Analysis: Non-negative matrix analysis for effective feature extraction 
-7. Peak IDs: once you have a set of spectra _u_<sub>_N_ x _S_</sub>,, you can either load or build a list of names and energies of functional group peaks you expect to find in the spectra (e.g., C=C aromatic bonds at 285.0 eV).
-8. Peak Fitting: here you can fit a particular spectrum _u_<sub>_N_ x _s_</sub>,, for a particular component _s_ to a set of near-edge absorption resonances and an absorption edge step.
+7. Peak IDs: once you have a set of spectra _u_<sub>_N_ x _S_</sub> you can either load or build a list of names and energies of functional group peaks you expect to find in the spectra (e.g., C=C aromatic bonds at 285.0 eV).
+8. Peak Fitting: here you can fit a particular spectrum _u_<sub>_N_ x _s_</sub> for a particular component _s_ to a set of near-edge absorption resonances and an absorption edge step.
 9. Tomography: compressed sensing reconstruction algorithm for 4D datasets  
 10. Image Maps: creating image maps by comparing images at different energies
 
@@ -121,24 +122,24 @@ Sometimes the automatic alignment routine just cannot seem to get a stack to ali
 ----
 
 ### Image Normalization 
-Once your images are aligned, you can now thing about normalization of the images in the **Image Stack** window. Often in experiments the transmitted flux //I// is recorded, but this decays exponentially with sample thickness //t// as //I//=//I//,,0,,exp(-<i>ut</i>), where //u// is the absorption coefficient (the same //u// as obtained from a specific photon energy //n// and chemical component //s// from //u//,,//N// x //S//,,).  For spectromicroscopy analysis, it is preferable to work instead with the optical density //D//=-log(//I/////I//,,0,,)=//ut// which is linear with specimen thickness.  To calculate the optical density matrix //D//,,//N// x //P//,,, you need to obtain the incident flux spectrum //I//,,0,,(//N//).  This can be obtained from a blank area in the image stack, or from a separate measurement; both can be determined from within the **Preprocess Data** tab in Mantis as shown in Fig. 2.
+Once your images are aligned, you can now thing about normalization of the images in the **Image Stack** window. Often in experiments the transmitted flux _I_ is recorded, but this decays exponentially with sample thickness _t_ as _I_=_I_<sub>0</sub>exp(-_ut_), where _u_ is the absorption coefficient (the same _u_ as obtained from a specific photon energy _n_ and chemical component _s_ from _u_<sub>_N_ x _S_</sub>).  For spectromicroscopy analysis, it is preferable to work instead with the optical density _D_=-log(_I_/_I_<sub>0</sub>)=_ut_ which is linear with specimen thickness.  To calculate the optical density matrix _D_<sub>_N_ x _P_</sub>, you need to obtain the incident flux spectrum _I_<sub>0</sub>(_N_).  This can be obtained from a blank area in the image stack, or from a separate measurement; both can be determined from within the **Preprocess Data** tab in Mantis as shown in Fig. 2.
 
 
-==== Evaluating your images: the Preprocess Data tab
-The **Preprocess Data** tab displays the page shown in Fig. 2. After the image stack has been loaded, an image and a spectrum will be displayed. One can view images acquired at different photon energies using either the slidebar to the right of the image, or by clicking on the spectrum at the desired energy. One can also change the pixel from which the spectrum is displayed by clicking at points on the image.  If the data is normalized, you can chose to display either the transmitted flux //I// or the optical density //D//.
+### Evaluating your images - the Preprocess Data tab
+The **Preprocess Data** tab displays the page shown in Fig. 2. After the image stack has been loaded, an image and a spectrum will be displayed. One can view images acquired at different photon energies using either the slidebar to the right of the image, or by clicking on the spectrum at the desired energy. One can also change the pixel from which the spectrum is displayed by clicking at points on the image.  If the data is normalized, you can chose to display either the transmitted flux _I_ or the optical density _D_.
 
 
 ==== Preprocess tab
-There are two methods for determining the incident flux spectrum //I//,,0,,(//N//):
- * **I0 from file** reads in an //I//,,0,,(//N//) spectrum file, in case you have it in a separate measurement. The spectrum should be saved in a simple ASCII format of (eV, flux in kHz) stored line-by-line, such as a `.csv` file (comment lines that start with text or non-numeric symbols will be ignored). You should make sure that this file was recorded under similar conditions, like the same slit settings, ring current, and so on.
- * **I0 from histogram**  is used to determine the //I//,,0,, spectrum from the histogram of image intensities.  This is described in the caption of Fig. 5.
+There are two methods for determining the incident flux spectrum _I_<sub>0</sub>(_N_):
+ * **I0 from file** reads in an _I_<sub>0</sub>(_N_) spectrum file, in case you have it in a separate measurement. The spectrum should be saved in a simple ASCII format of (eV, flux in kHz) stored line-by-line, such as a `.csv` file (comment lines that start with text or non-numeric symbols will be ignored). You should make sure that this file was recorded under similar conditions, like the same slit settings, ring current, and so on.
+ * **I0 from histogram**  is used to determine the _I_<sub>0</sub> spectrum from the histogram of image intensities.  This is described in the caption of Fig. 5.
 
 {{images/Mantis_ss03.png}}
 
-**Figure 5** Clicking on **I0 from histogram** produces this window, which displays a histogram of image intensities (top).  One can then obtain a //I//,,0,,(//N//) spectrum by picking the pixels with the greatest average signal level, such as the pixels corresponding to a whole in the image.  By clicking and dragging over an energy range, one obtains a red box indicating the flux range used for the //I//,,0,,(//N//) spectrum in the histogram at top, and these pixels are highlighted in red in the image below. 
+**Figure 5** Clicking on **I0 from histogram** produces this window, which displays a histogram of image intensities (top).  One can then obtain a _I_<sub>0</sub>(_N_) spectrum by picking the pixels with the greatest average signal level, such as the pixels corresponding to a whole in the image.  By clicking and dragging over an energy range, one obtains a red box indicating the flux range used for the _I_<sub>0</sub>(_N_) spectrum in the histogram at top, and these pixels are highlighted in red in the image below. 
 ----
 
-**Show I0** displays the //I//,,0,,(//N//) normalization spectrum.
+**Show I0** displays the _I_<sub>0</sub>(_N_) normalization spectrum.
 
 **Limit energy range** button brings up a frame shown on Fig. 6. This allows one to exclude images outside of a defined energy range from subsequent analysis.  Sometimes the best results are obtained by limiting cluster analysis to the energy range of the near-edge absorption "wiggles" only, without the extended pre-edge and post-edge spectral regions that are otherwise useful for absorption calibration.
 
@@ -154,7 +155,7 @@ There are two methods for determining the incident flux spectrum //I//,,0,,(//N/
 ==== Display settings
 **Despike** When using a gas-filled proportional counter, sometimes you can get single pixels with very large values (one or a few bright white dots) due to electrical discharges, cosmic rays hitting the detector, and so on. This option looks for such pixels and sets them to the average of their neighboring pixels for all images in the stack.
 
-You can choose to display either the transmitted flux or the optical density OD = −log (I/I0).
+You can choose to display either the transmitted flux or the optical density _OD_ = −log (_I_/_I_<sub>0</sub>).
 You can adjust the contrast of the image by playing with Minimum, Maximum, and Gamma. The image is displayed as
 
 {{images/optical_density.png}}
@@ -172,7 +173,7 @@ Spatial regions of interest (ROIs) are sets of pixels from which one averages th
 
 **Reset ROI** will reset ROIs and return to regular use (showing single pixel spectra)
 
-**Set ROI as I0** will used the raw data in the region as a normalization spectrum I0. 
+**Set ROI as I0** will used the raw data in the region as a normalization spectrum _I_<sub>0</sub>. 
 
 **Save ROI Spectrum** will save the ROI spectrum as a .xas file, which is a plain text file of ev, signal per line (e.g., Microsoft Excel can read it as a .csv or comma space value file).
 
@@ -182,7 +183,7 @@ Spatial regions of interest (ROIs) are sets of pixels from which one averages th
 ----
 
 
-**Spectral ROI** lets you can average a number of images in the pre-edge spectral region for a single I0 image, and a number of images in a post-edge spectral region for a single I image (you can also use just one file for each spectral region). This lets you get a very high signal-to-noise ratio for making a map or image of the optical density of a selected element (for example by using several images below and then above in energy the Carbon absorption edge). The panel is shown on Fig. 8.
+**Spectral ROI** lets you can average a number of images in the pre-edge spectral region for a single _I_<sub>0</sub> image, and a number of images in a post-edge spectral region for a single _I_ image (you can also use just one file for each spectral region). This lets you get a very high signal-to-noise ratio for making a map or image of the optical density of a selected element (for example by using several images below and then above in energy the Carbon absorption edge). The panel is shown on Fig. 8.
 
 
 {{images/Mantis_ss11.png}}
@@ -220,12 +221,12 @@ The **Cluster analysis** tab shown in Fig. 10 is used to classify data in the im
 
 In some cases, it is also useful to exclude the first component from the cluster search, so as to reduce sensitivity to thickness variations (the first component represents the average absorption spectrum present in the dataset, while subsequent components represent variations from that average in decreasing significance). **Reduce thickness effects** will preform cluster analysis without the first component.
 
-While //k//-means clustering attempts to cluster pixels together based on minimum Euclidian distances in eigenspectrum-weighting space, it sometimes delivers clusters where one or a few pixels with unique spectroscopic signatures are incorrectly grouped with a large number of more self-similar pixels.  Selecting the option of **Divide clusters with large Sigma** will look for the cluster with the biggest variance of Euclidian distances from the cluster center, and break it into two clusters.
+While _k_-means clustering attempts to cluster pixels together based on minimum Euclidian distances in eigenspectrum-weighting space, it sometimes delivers clusters where one or a few pixels with unique spectroscopic signatures are incorrectly grouped with a large number of more self-similar pixels.  Selecting the option of **Divide clusters with large Sigma** will look for the cluster with the biggest variance of Euclidian distances from the cluster center, and break it into two clusters.
 
 Once you have decided upon the above settings, click on **Calculate Clusters** to start the clustering calculation. When the calculation is finished, results are displayed on four graphical areas:
   # Composite cluster image: A pseudo-color image of cluster pixels for first twelve clusters is generated by displaying members of different clusters with different colors.
-  # Cluster //i//: An image of pixels which are part of the currently-selected cluster is shown in the upper right corner. The index for this cluster can be chosen using the slider to the right of the image.
-  # Cluster //i// spectrum: The spectrum of the current cluster is displayed in the lower right corner.
+  # Cluster _i_: An image of pixels which are part of the currently-selected cluster is shown in the upper right corner. The index for this cluster can be chosen using the slider to the right of the image.
+  # Cluster _i_ spectrum: The spectrum of the current cluster is displayed in the lower right corner.
   # Cluster distance map: Distances from cluster centers provide a way to detect errors in clustering. This image shows scaled distances from pixels to their respective cluster center, with white pixels being the farthest away (i.e., the least similar spectroscopically to the other pixels in their respective cluster). 
 
 **Show scatter plots** button opens the scatter plot widget shown on Fig. 11.
@@ -247,9 +248,9 @@ Once you have decided upon the above settings, click on **Calculate Clusters** t
 
 === Spectral Maps tab
 
-The Spectral Maps tab shown in Fig. 12 allows one to get thickness or spectral weighting maps //t//,,//S// x //P//,, from already-known spectra //u//,,//N// x //S//,,, whether from the cluster spectra (if clustering has been done) or from a different set of spectra loaded into MANTiS.
+The Spectral Maps tab shown in Fig. 12 allows one to get thickness or spectral weighting maps _t_<sub>_S_ x _P_</sub> from already-known spectra _u_<sub>_N_ x _S_</sub>, whether from the cluster spectra (if clustering has been done) or from a different set of spectra loaded into MANTiS.
 
-Once any spectrum has been loaded, thickness maps are calculated according to //t//,,//S// x //P//,,=(//u//,,//N// x //S//,,)^^-1^^.//D//,,//N// x //P//,, even for as few as //S//=1 spectra.  This means that the spectra should have units of linear absorption coefficients in inverse micrometers (the //u// in exp[-<i>ut</i>]).   If you have multiple spectra to include, simply continue loading the additional spectra; if you choose instead to **Add Cluster Spectra** you will get the entire set of thickness or spectral weighting maps corresponding to the full set of cluster spectra.
+Once any spectrum has been loaded, thickness maps are calculated according to _t_<sub>_S_ x _P_</sub>=(_u_<sub>_N_ x _S_</sub>)<sup>-1</sup>._D_<sub>_N_ x _P_</sub> even for as few as _S_=1 spectra.  This means that the spectra should have units of linear absorption coefficients in inverse micrometers (the _u_ in exp[-<i>ut</i>]).   If you have multiple spectra to include, simply continue loading the additional spectra; if you choose instead to **Add Cluster Spectra** you will get the entire set of thickness or spectral weighting maps corresponding to the full set of cluster spectra.
 
 If you know all spectra, you can get thickness maps using SVD by selecting **Load Spectrum** to load any known target spectra as linear absorption c (“mu”) in a .xas file format.
 
