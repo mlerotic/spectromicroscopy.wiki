@@ -12,6 +12,12 @@
    * [Preprocess tab](#Preprocess-tab)
    * [Display settings](#Display-settings)
 * [PCA tab](#PCA-tab)
+* [Cluster Analysis tab](#Cluster-Analysis-tab)
+* [Spectral Maps tab](#Spectral-Maps-tab)
+* [Peak ID tab](#Peak-ID-tab)
+* [Xray Peak Fitting tab](#Xray-Peak-Fitting-tab)
+* [NNMA Analysis tab](#NNMA-Analysis-tab)
+* [References](#References)
 
 ##  Introduction
 MANTiS is **M**ultivariate **AN**alysis **T**ool for **S**pectromicroscopy developed in Python. It uses Principal Component Analysis (PCA) and cluster analysis to classify pixels according to spectral similarity, as well as singular value decomposition for calculating image thicknesses based on known spectra; latest addition includes Non-Negative Matrix Approximation or NNMA-based analysis. The program is based on the earlier programs [stack_analyze](http://dx.doi.org/10.1046/j.1365-2818.2000.00640.x) and [pca_gui](http://dx.doi.org/10.1016/j.ultramic.2004.01.008)  in the [IDL](http://www.exelisvis.com/ProductsServices/IDL.aspx)  programming language by Mirna Lerotic and Chris Jacobsen of the Stony Brook University x-ray microscopy group (the Stony Brook group moved to [Northwestern University](http://xrm.phys.northwestern.edu)  in 2010). Initial development of MANTiS was supported by Argonne National Laboratory under LDRD project 2010-193-R1 9113, with further enhancements supported under LDRD 2013-168-N0.
@@ -201,26 +207,24 @@ Spatial regions of interest (ROIs) are sets of pixels from which one averages th
 
 Principal Component Analysis (PCA) tab is used to calculate eigenspectra and eigenimages from the image stack. The eigenspectra are an orthogonal set of spectra that, in linear combination, can describe any observed spectrum in the dataset.  The eigenvalue associated with each eigenspectrum gives a typical weighting of that eigenspectrum in the entire data set, so that the later eigenspectra (with small eigenvalues) represent less and less common variations in the data.  For this reason it is often possible to have an excellent approximation of all observed spectra using a linear combination of only a limited set of eigenspectra (the principal components); finding this limited set is what PCA is all about.
 
-Because optical density OD is used for the calculation it is necessary to define a normalization spectrum I0. If the data was normalized beforehand and a normalization spectrum is not required, a .xas file with flux values of -1.0 can be loaded. 
+Because optical density OD is used for the calculation it is necessary to define a normalization spectrum _I_<sub>0</sub>. If the data was normalized beforehand and a normalization spectrum is not required, a .xas file with flux values of -1.0 can be loaded. 
 
-If the image stack and I0 spectrum are both loaded, the **Calculate PCA** button of Fig. 9 becomes sensitive. The button launches the calculation of principal components. 
+If the image stack and _I_<sub>0</sub> spectrum are both loaded, the **Calculate PCA** button of Fig. 9 becomes sensitive. The button launches the calculation of principal components. 
 
 The PCA tab has three graphic areas which display eigenimages, eigenspectra, and eigenvalues. Eigenvalues are depicted in the plot on upper right corner. The current eigenimage is shown on the lower left corner in a blue-red intensity scale. The scale is such that negative values are scaled red, positive values blue, and zero is white. The current eigenspectrum is shown in the lower left corner. The slider to the right of the eigenimage plot is used to select which eigenimage and eigenvalue are shown. 
 
-Your goal in examining eigenspectra and eigenimages is to select the number of significant components present in the sample. You can generally tell when components become insigificant by observing a “salt and pepper” pattern in eigenimages (indicating that the component is showing only random rather than systematic variations of signal from pixel-to-pixel), and random fluctuations in the eigenspectra. Based on this examination, you should adjust the **Number of Significant Components** to be used in further analyses of the data. Initial estimation of the number of significant components is calculated using  [[http://www.tandfonline.com/doi/abs/10.1207/s15327906mbr0102_10| the Cattell scree test]], where the number of significant components is given by detecting an "elbow" in the eigenvalue plot. Cumulative variance captured by the Significant Components is displayed. 
-
-
-
+Your goal in examining eigenspectra and eigenimages is to select the number of significant components present in the sample. You can generally tell when components become insigificant by observing a “salt and pepper” pattern in eigenimages (indicating that the component is showing only random rather than systematic variations of signal from pixel-to-pixel), and random fluctuations in the eigenspectra. Based on this examination, you should adjust the **Number of Significant Components** to be used in further analyses of the data. Initial estimation of the number of significant components is calculated using  [the Cattell scree test](http://www.tandfonline.com/doi/abs/10.1207/s15327906mbr0102_10), where the number of significant components is given by detecting an "elbow" in the eigenvalue plot. Cumulative variance captured by the Significant Components is displayed. 
 
 **Save** button displays a frame where different things can be saved as .png, .pdf, or .svg files.
 
-{{images/Mantis_ss06.png}}
+[[images/Mantis_ss06.png]]
 
 **Figure 9** Principal component analysis tab. After pressing the **Calculate PCA** button, you must decide the number of significant components based on observations of the eigenvalues, eigenimages, and eigenspectra.
+
 ----
 
 
-=== Cluster Analysis tab
+## Cluster Analysis tab
 
 The **Cluster analysis** tab shown in Fig. 10 is used to classify data in the image stack according to spectral similarities. When searching for clusters, you are looking for pixels with similar weightings of eigenspectra. Therefore the **Calculate Clusters**  button becomes sensitive only after Principal Components have been calculated in the PCA Tab. Before running cluster analysis it is required to choose the **Number of clusters** to be sought with the  slide-bar in the upper left corner. Generally speaking it’s suggested that you search for several more clusters than the number of components you have identified as significant.
 
@@ -229,29 +233,29 @@ In some cases, it is also useful to exclude the first component from the cluster
 While _k_-means clustering attempts to cluster pixels together based on minimum Euclidian distances in eigenspectrum-weighting space, it sometimes delivers clusters where one or a few pixels with unique spectroscopic signatures are incorrectly grouped with a large number of more self-similar pixels.  Selecting the option of **Divide clusters with large Sigma** will look for the cluster with the biggest variance of Euclidian distances from the cluster center, and break it into two clusters.
 
 Once you have decided upon the above settings, click on **Calculate Clusters** to start the clustering calculation. When the calculation is finished, results are displayed on four graphical areas:
-  # Composite cluster image: A pseudo-color image of cluster pixels for first twelve clusters is generated by displaying members of different clusters with different colors.
-  # Cluster _i_: An image of pixels which are part of the currently-selected cluster is shown in the upper right corner. The index for this cluster can be chosen using the slider to the right of the image.
-  # Cluster _i_ spectrum: The spectrum of the current cluster is displayed in the lower right corner.
-  # Cluster distance map: Distances from cluster centers provide a way to detect errors in clustering. This image shows scaled distances from pixels to their respective cluster center, with white pixels being the farthest away (i.e., the least similar spectroscopically to the other pixels in their respective cluster). 
+  * Composite cluster image: A pseudo-color image of cluster pixels for first twelve clusters is generated by displaying members of different clusters with different colors.
+  * Cluster _i_: An image of pixels which are part of the currently-selected cluster is shown in the upper right corner. The index for this cluster can be chosen using the slider to the right of the image.
+  * Cluster _i_ spectrum: The spectrum of the current cluster is displayed in the lower right corner.
+  * Cluster distance map: Distances from cluster centers provide a way to detect errors in clustering. This image shows scaled distances from pixels to their respective cluster center, with white pixels being the farthest away (i.e., the least similar spectroscopically to the other pixels in their respective cluster). 
 
 **Show scatter plots** button opens the scatter plot widget shown on Fig. 11.
 
 **Save CA results** button displays a frame where images, spectra, and/or scatterplots can be saved as .png, .pdf, .svg, or .hdf5 files.
 
-{{images/Mantis_ss07.png}}
+[[images/Mantis_ss07.png]]
 
 **Figure 10** Cluster analysis tab.
+
 ----
 
-
-
-{{images/Mantis_ss08.png}}
+[[images/Mantis_ss08.png]]
 
 **Figure 11** The scatter plot shows pixels plotted according to their weights in two selected component axes. Because clustering is done over a number of dimensions equal to the number of selected components, a particular two dimensional view will give an incomplete sense of how the data are clustered.
+
 ----
 
 
-=== Spectral Maps tab
+## Spectral Maps tab
 
 The Spectral Maps tab shown in Fig. 12 allows one to get thickness or spectral weighting maps _t_<sub>_S_ x _P_</sub> from already-known spectra _u_<sub>_N_ x _S_</sub>, whether from the cluster spectra (if clustering has been done) or from a different set of spectra loaded into MANTiS.
 
@@ -272,72 +276,78 @@ The current target spectrum is shown in the lower left corner. The slider to the
 After the spectrum is loaded, the calculated thickness map is shown on the lower left corner in a white-red intensity scale. The scale is such that negative values are scaled red, positive values white, and zero is black.
 
 
-{{images/Mantis_ss09.png}}
+[[images/Mantis_ss09.png]]
 
 **Figure 12** Spectral Analysis tab.
+
 ----
 
 **Composite RGB image** can be created using the widget shown on Fig 13. 
 
 
-{{images/Mantis_ss12.png}}
+[[images/Mantis_ss12.png]]
 
 **Figure 13** Composite RGB image created from three selected spectra.
+
 ----
 
 
-=== Peak ID tab
+## Peak ID tab
 
 The Peak ID tab shown in Fig 14 can be used to identify peaks by comparing them to a set of predefined peak energies. 
 
-{{images/Mantis_ss13.png}}
+[[images/Mantis_ss13.png]]
 
 **Figure 14** Peak ID tab
+
 ----
 
 
-=== Xray Peak Fitting tab
+## Xray Peak Fitting tab
 
 The Xray Peak Fitting tab shown in Fig 15 can be used to fit the spectra using Step, Gaussian and Base spectra. To fit a spectrum first load the spectra from either cluster analysis with **Add cluster spectra** or from a file with **Load spectrum**. After spectra have been loaded choose the number of peaks and steps to fit using **Number of steps** and **Number of peaks** and set the initial parameters in **Fit Parameters**. Once you have set the initial parameters, click on **Fit Spectrum** to start the fitting. When the fitting is finished, results are overlaid on a spectrum and the peak positions are listed bellow.  
 
-{{images/Mantis_ss14.png}}
+[[images/Mantis_ss14.png]]
 
 **Figure 15** Xray Peak Fitting tab
+
 ----
 
 
-
-=== NNMA Analysis tab
+## NNMA Analysis tab
 
 To counter the unphysical negative weightings produced in cluster analysis, non-negative matrix approximation (NNMA) analysis was introduced to extract features while constraining the weightings to be non-negative. 'Cluster spectra similarity' regularization, where we input the initial spectra from cluster analysis, is used to tune how closely the reconstructed NNMA spectra should match those calculated using cluster analysis.  We have found that the combination of sparseness and cluster spectra similarity regularizations gives favorable results in terms of feasible spectra and thickness maps. 
 
-Because optical density OD is used for the calculation it is necessary to define a normalization spectrum I0. If the data was normalized beforehand and a normalization spectrum is not required, a .xas file with flux values of -1.0 can be loaded.
+Because optical density _OD_ is used for the calculation it is necessary to define a normalization spectrum _I_<sub>0</sub>. If the data was normalized beforehand and a normalization spectrum is not required, a .xas file with flux values of -1.0 can be loaded.
 
 If the image stack and I0 spectrum are both loaded, the **Calculate NNMA** button of Fig. 16 becomes sensitive. The button launches the calculation of NNMA. Before running the calculation you should load a set of initial spectra from one of the three options:
- # **Load initial cluster spectra** will load a set of spectra that were calculated using Cluster analysis. This button will become sensitive after cluster spectra have been calculated using **Cluster Analysis** tab. We have found that using cluster spectra ass initial guess for NNMA produces the best results. 
- # **Load initial standard spectra** a set of initial spectra can be loaded from files in either 'csv' or 'xas' format. Multiple spectra can be loaded from the file dialog.
- # **Load initial random spectra** will define a set of random spectra that will be use a starting spectra for NNMA.
+ * **Load initial cluster spectra** will load a set of spectra that were calculated using Cluster analysis. This button will become sensitive after cluster spectra have been calculated using **Cluster Analysis** tab. We have found that using cluster spectra ass initial guess for NNMA produces the best results. 
+ * **Load initial standard spectra** a set of initial spectra can be loaded from files in either 'csv' or 'xas' format. Multiple spectra can be loaded from the file dialog.
+ * **Load initial random spectra** will define a set of random spectra that will be use a starting spectra for NNMA.
 
 Before running NNMA analysis it is required to choose the "Number of components k"  to be sought with the slide-bar in the "NNMA settings" section. If using cluster or standard spectra make sure that the number of components k is equal to the number of initial spectra that where loaded. 
 
 **Regularization parameters** can be used to tune the analysis by giving more or less emphasis to different constraints.
 
 The recommended steps to run NNMA are
- # Load the stack.
- # If stack was not normalized, run the normalization (see Image Normalization).
- # **Calculate PCA** using the **PCA Tab** and then choose the number of significant components.
- # Choose the **Number of clusters** and **Calculate Clusters** on **Cluster Analysis** Tab.
- # Select **NNMA Analysis** tab:
-  ## Set the **Number of components k** to be the same as the number of clusters used in step 4.
-  ## **Load initial cluster spectra** to initialize starting spectra.
-  ## **Calculate NNMA** to run the analysis. 
+ * Load the stack.
+ * If stack was not normalized, run the normalization (see Image Normalization).
+ * **Calculate PCA** using the **PCA Tab** and then choose the number of significant components.
+ * Choose the **Number of clusters** and **Calculate Clusters** on **Cluster Analysis** Tab.
+ * Select **NNMA Analysis** tab:
+    * Set the **Number of components k** to be the same as the number of clusters used in step 4.
+    * **Load initial cluster spectra** to initialize starting spectra.
+    * **Calculate NNMA** to run the analysis. 
 
-{{images/Mantis_ss15.png}}
+
+[[images/Mantis_ss15.png]]
+
 
 **Figure 16** NNMA Analysis tab
+
 ----
 
-== References
+# References
 
   # Lerotic M, Mak R, Wirick S, Meirer F, Jacobsen C. MANTiS: a program for the analysis of X-ray spectromicroscopy data.  J. Synchrotron Rad. 2014 Sep; 21(5); 1206–1212  - [[http://dx.doi.org/10.1107/S1600577514013964]]
   # Mak R, Lerotic M, Fleckenstein H, Vogt S, Wild SM, Leyffer S, Sheynkin Y, Jacobsen C. Non-Negative Matrix Analysis for Effective Feature Extraction in X-Ray Spectromicroscopy. Faraday Discussions. 2014 Apr; 171- [[http://doi.org/10.1039/C4FD00023D]]
