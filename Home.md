@@ -42,7 +42,7 @@ The program requires Python 3 and following dependencies
   * [Numpy](http://numpy.scipy.org/)
   * [Scipy](http://numpy.scipy.org/)
   * [Matplotlib](http://matplotlib.sourceforge.net/)
-  * [h5py](http://code.google.com/p/h5py/)
+  * [h5py](http://www.h5py.org/)
   * [Python Imaging Library (PIL)](http://www.pythonware.com/products/pil/)
   * [lxml](https://lxml.de/)
   * (Optional) [netcdf4-python](http://code.google.com/p/netcdf4-python/)
