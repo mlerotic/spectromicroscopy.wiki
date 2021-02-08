@@ -45,7 +45,9 @@ The program requires Python 3 and following dependencies
   * [h5py](http://www.h5py.org/)
   * [Python Imaging Library (PIL)](http://www.pythonware.com/products/pil/)
   * [lxml](https://lxml.de/)
+  * [pyqtgraph](http://www.pyqtgraph.org/)
   * (Optional) [netcdf4-python](http://code.google.com/p/netcdf4-python/)
+  * (Optional) [skimage](https://scikit-image.org/)
 
 Python 2.7 with PyQt4 version of Mantis is still available (mantis_py2.7_PyQt4_v2.3.05.py) but it will not be updated with new features.
 
